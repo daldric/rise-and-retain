@@ -8,14 +8,47 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @EnvironmentObject private var settings: AppSettings
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        
+        if(!settings.alarmPermissionsGranted) {
+            Image(systemName: "exclamationmark.circle.fill")
+                .foregroundStyle(.red)
+                .help("Alarm settings disabled and the app will not trigger alarms properly")
         }
-        .padding()
+        
+        NavigationStack {
+            TabView {
+                Tab("Alarms", systemImage: "alarm") {
+                    AlarmView()
+                        .environmentObject(settings)
+                }
+                
+                Tab("Retention", systemImage: "questionmark.app.fill"){
+                    
+                }
+                
+                Tab("Genres", systemImage: "books.vertical"){
+                    
+                }
+                Tab("Account", systemImage: "person.fill"){
+                    
+                }
+            }
+            
+            .navigationDestination(isPresented: $settings.showAddAlarmView) {
+                AddAlarmView()
+                    .environmentObject(settings)
+            }
+            
+            .navigationDestination(isPresented: $settings.showEditAlarmView) {
+                EditAlarmView()
+                    .environmentObject(settings)
+            }
+        }
+            
     }
 }
 

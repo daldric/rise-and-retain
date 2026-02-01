@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct rise_and_retainApp: App {
+    @StateObject private var settings = AppSettings()
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(settings)
+                .task {
+                    await settings.authorize()
+                }
         }
     }
 }
